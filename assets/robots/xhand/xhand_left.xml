@@ -1,0 +1,124 @@
+<mujoco model="xhand_left">
+  <compiler angle="radian"/>
+  <default>
+    <geom condim="4" margin="0.002" solimp="0.95 0.99 0.003" solref="0.008 1.5" friction="0.7 0.02 0.002" priority="1"/>
+    <joint damping="0.08" armature="0.002"/>
+  </default>
+
+  <asset>
+    <mesh name="left_hand_link" content_type="model/stl" file="meshes_original/left_hand_link.STL"/>
+    <mesh name="left_hand_ee_link" content_type="model/stl" file="meshes_original/left_hand_ee_link.STL"/>
+    <mesh name="left_hand_back_link" content_type="model/stl" file="meshes_original/left_hand_back_link.STL"/>
+    <mesh name="left_hand_thumb_bend_link" content_type="model/stl" file="meshes_original/left_hand_thumb_bend_link.STL"/>
+    <mesh name="left_hand_thumb_rota_link1" content_type="model/stl" file="meshes_original/left_hand_thumb_rota_link1.STL"/>
+    <mesh name="left_hand_thumb_rotaback_link1" content_type="model/stl" file="meshes_original/left_hand_thumb_rotaback_link1.STL"/>
+    <mesh name="left_hand_thumb_rota_link2" content_type="model/stl" file="meshes_original/left_hand_thumb_rota_link2.STL"/>
+    <mesh name="left_hand_thumb_rotaback_link2" content_type="model/stl" file="meshes_original/left_hand_thumb_rotaback_link2.STL"/>
+    <mesh name="left_hand_thumb_rota_tip" content_type="model/stl" file="meshes_original/left_hand_thumb_rota_tip.STL"/>
+    <mesh name="left_hand_index_bend_link" content_type="model/stl" file="meshes_original/left_hand_index_bend_link.STL"/>
+    <mesh name="left_hand_index_rota_link1" content_type="model/stl" file="meshes_original/left_hand_index_rota_link1.STL"/>
+    <mesh name="left_hand_index_rotaback_link1" content_type="model/stl" file="meshes_original/left_hand_index_rotaback_link1.STL"/>
+    <mesh name="left_hand_index_rota_link2" content_type="model/stl" file="meshes_original/left_hand_index_rota_link2.STL"/>
+    <mesh name="left_hand_index_rotaback_link2" content_type="model/stl" file="meshes_original/left_hand_index_rotaback_link2.STL"/>
+    <mesh name="left_hand_index_rota_tip" content_type="model/stl" file="meshes_original/left_hand_index_rota_tip.STL"/>
+    <mesh name="left_hand_mid_link1" content_type="model/stl" file="meshes_original/left_hand_mid_link1.STL"/>
+    <mesh name="left_hand_midback_link1" content_type="model/stl" file="meshes_original/left_hand_midback_link1.STL"/>
+    <mesh name="left_hand_mid_link2" content_type="model/stl" file="meshes_original/left_hand_mid_link2.STL"/>
+    <mesh name="left_hand_midback_link2" content_type="model/stl" file="meshes_original/left_hand_midback_link2.STL"/>
+    <mesh name="left_hand_mid_tip" content_type="model/stl" file="meshes_original/left_hand_mid_tip.STL"/>
+    <mesh name="left_hand_ring_link1" content_type="model/stl" file="meshes_original/left_hand_ring_link1.STL"/>
+    <mesh name="left_hand_ringback_link1" content_type="model/stl" file="meshes_original/left_hand_ringback_link1.STL"/>
+    <mesh name="left_hand_ring_link2" content_type="model/stl" file="meshes_original/left_hand_ring_link2.STL"/>
+    <mesh name="left_hand_ringback_link2" content_type="model/stl" file="meshes_original/left_hand_ringback_link2.STL"/>
+    <mesh name="left_hand_ring_tip" content_type="model/stl" file="meshes_original/left_hand_ring_tip.STL"/>
+    <mesh name="left_hand_pinky_link1" content_type="model/stl" file="meshes_original/left_hand_pinky_link1.STL"/>
+    <mesh name="left_hand_pinkyback_link1" content_type="model/stl" file="meshes_original/left_hand_pinkyback_link1.STL"/>
+    <mesh name="left_hand_pinky_link2" content_type="model/stl" file="meshes_original/left_hand_pinky_link2.STL"/>
+    <mesh name="left_hand_pinkyback_link2" content_type="model/stl" file="meshes_original/left_hand_pinkyback_link2.STL"/>
+    <mesh name="left_hand_pinky_tip" content_type="model/stl" file="meshes_original/left_hand_pinky_tip.STL"/>
+  </asset>
+
+  <worldbody>
+    <body name="left_hand_palm" pos="0 0 0">
+      <!-- <freejoint name="left_floating_base_joint"/> -->
+      <geom type="mesh" contype="2" conaffinity="27" rgba="0.055 0.055 0.063 1" mesh="left_hand_link"/>
+      <geom pos="0 0 0.065" type="mesh" contype="2" conaffinity="27" rgba="0.055 0.055 0.063 1" mesh="left_hand_ee_link"/>
+      <geom pos="0 0 0.065" quat="1 0 0 0" type="mesh" contype="2" conaffinity="27" rgba="0.941 0.941 0.941 1" mesh="left_hand_back_link"/>
+      <body name="left_hand_thumb_bend_link" pos="0.0095 -0.0228 0.0305">
+        <inertial pos="-0.00116654 -0.0144315 6.50666e-05" quat="0.45074 0.502265 -0.533124 0.510237" mass="0.0115145" diaginertia="1.57533e-06 1.55076e-06 6.13913e-07"/>
+        <joint name="left_hand_thumb_bend_joint" pos="0 0 0" axis="0 0 1" range="0 1.832" actuatorfrcrange="-1.1 1.1"/>
+        <geom type="mesh" contype="4" conaffinity="21" rgba="0.055 0.055 0.063 1" mesh="left_hand_thumb_bend_link"/>
+        <body name="left_hand_thumb_rota_link1" pos="0.0083177 -0.028599 -0.00178" quat="0.99124 -0.00265603 0.130499 0.0201745">
+          <inertial pos="-0.000353012 -0.0286994 0.0013521" quat="0.459527 0.65054 -0.342503 0.498322" mass="0.132285" diaginertia="4.41097e-05 3.90805e-05 1.39828e-05"/>
+          <joint name="left_hand_thumb_rota_joint1" pos="0 0 0" axis="-1 0 0" range="-0.698 1.57" actuatorfrcrange="-1.1 1.1"/>
+          <geom type="mesh" contype="8" conaffinity="11" rgba="0.055 0.055 0.063 1" mesh="left_hand_thumb_rota_link1"/>
+          <geom pos="0 -0.0553 0" quat="1 0 0 0" type="mesh" contype="8" conaffinity="11" rgba="0.941 0.941 0.941 1" mesh="left_hand_thumb_rotaback_link1"/>
+          <body name="left_hand_thumb_rota_link2" pos="0 -0.0553 0">
+            <inertial pos="-0.00046072 -0.0228458 0.000578148" quat="0.571757 0.549935 -0.425337 0.435608" mass="0.0351744" diaginertia="9.0629e-06 7.70557e-06 3.49586e-06"/>
+            <joint name="left_hand_thumb_rota_joint2" pos="0 0 0" axis="-1 0 0" range="0 1.57" actuatorfrcrange="-0.4 0.4"/>
+            <geom type="mesh" contype="16" conaffinity="23" rgba="0.055 0.055 0.063 1" mesh="left_hand_thumb_rota_link2"/>
+            <geom pos="0 -0.0499881 0" quat="1 0 0 0" type="mesh" contype="16" conaffinity="23" rgba="0.941 0.941 0.941 1" mesh="left_hand_thumb_rotaback_link2"/>
+            <geom pos="0 -0.0499881 0" type="mesh" contype="16" conaffinity="23" rgba="0.055 0.055 0.063 1" mesh="left_hand_thumb_rota_tip"/>
+          </body>
+        </body>
+      </body>
+      <body name="left_hand_index_bend_link" pos="0.0065 -0.0265 0.0899">
+        <inertial pos="-0.000715851 0.000118998 0.0111903" quat="0.706504 -0.00638613 -0.000679044 0.70768" mass="0.068721" diaginertia="1.70709e-05 1.64313e-05 3.42781e-06"/>
+        <joint name="left_hand_index_bend_joint" pos="0 0 0" axis="1 0 0" range="-0.174 0.174" actuatorfrcrange="-0.4 0.4"/>
+        <geom type="mesh" contype="4" conaffinity="21" rgba="0.055 0.055 0.063 1" mesh="left_hand_index_bend_link"/>
+        <body name="left_hand_index_rota_link1" pos="0 0 0.0178">
+          <inertial pos="0.000632927 0.000133008 0.0355869" quat="0.70964 -0.00210566 0.0118818 0.704461" mass="0.062983" diaginertia="1.73866e-05 1.68636e-05 3.19284e-06"/>
+          <joint name="left_hand_index_joint1" pos="0 0 0" axis="0 1 0" range="0 1.919" actuatorfrcrange="-1.1 1.1"/>
+          <geom type="mesh" contype="8" conaffinity="11" rgba="0.055 0.055 0.063 1" mesh="left_hand_index_rota_link1"/>
+          <geom pos="0 0 0.0558" type="mesh" contype="8" conaffinity="11" rgba="0.941 0.941 0.941 1" mesh="left_hand_index_rotaback_link1"/>
+          <body name="left_hand_index_rota_link2" pos="0 0 0.0558">
+            <inertial pos="0.00119862 -0.000248273 0.0213864" quat="0.99862 -0.030299 0.0186831 0.0386251" mass="0.0158296" diaginertia="2.83724e-06 2.78159e-06 8.42104e-07"/>
+            <joint name="left_hand_index_joint2" pos="0 0 0" axis="0 1 0" range="0 1.919" actuatorfrcrange="-0.4 0.4"/>
+            <geom type="mesh" contype="16" conaffinity="23" rgba="0.055 0.055 0.063 1" mesh="left_hand_index_rota_link2"/>
+            <geom pos="0 0 0.0422483" type="mesh" contype="16" conaffinity="23" rgba="0.941 0.941 0.941 1" mesh="left_hand_index_rotaback_link2"/>
+            <geom pos="0 0 0.0422483" type="mesh" contype="16" conaffinity="23" rgba="0.055 0.055 0.063 1" mesh="left_hand_index_rota_tip"/>
+          </body>
+        </body>
+      </body>
+      <body name="left_hand_mid_link1" pos="0.0065 -0.004 0.1082">
+        <inertial pos="0.000530414 3.58048e-05 0.0332785" quat="0.71851 0.0150805 0.0297672 0.694715" mass="0.062983" diaginertia="1.73871e-05 1.6866e-05 3.18991e-06"/>
+        <joint name="left_hand_mid_joint1" pos="0 0 0" axis="0 1 0" range="0 1.919" actuatorfrcrange="-1.1 1.1"/>
+        <geom type="mesh" contype="4" conaffinity="21" rgba="0.055 0.055 0.063 1" mesh="left_hand_mid_link1"/>
+        <geom pos="0 0 0.0558" type="mesh" contype="4" conaffinity="21" rgba="0.941 0.941 0.941 1" mesh="left_hand_midback_link1"/>
+        <body name="left_hand_mid_link2" pos="0 0 0.0558">
+          <inertial pos="0.00119862 -0.000248273 0.0213864" quat="0.998349 -0.0296296 0.0471696 0.0139878" mass="0.0158296" diaginertia="2.89233e-06 2.84173e-06 8.46869e-07"/>
+          <joint name="left_hand_mid_joint2" pos="0 0 0" axis="0 1 0" range="0 1.919" actuatorfrcrange="-0.4 0.4"/>
+          <geom type="mesh" contype="8" conaffinity="27" rgba="0.055 0.055 0.063 1" mesh="left_hand_mid_link2"/>
+          <geom pos="0 0 0.0422483" type="mesh" contype="8" conaffinity="27" rgba="0.941 0.941 0.941 1" mesh="left_hand_midback_link2"/>
+          <geom pos="0 0 0.0422483" type="mesh" contype="8" conaffinity="27" rgba="0.055 0.055 0.063 1" mesh="left_hand_mid_tip"/>
+        </body>
+      </body>
+      <body name="left_hand_ring_link1" pos="0.0065 0.016 0.1052">
+        <inertial pos="0.000530414 3.58048e-05 0.0332785" quat="0.71851 0.0150805 0.0297672 0.694715" mass="0.062983" diaginertia="1.73871e-05 1.6866e-05 3.18991e-06"/>
+        <joint name="left_hand_ring_joint1" pos="0 0 0" axis="0 1 0" range="0 1.919" actuatorfrcrange="-1.1 1.1"/>
+        <geom type="mesh" contype="4" conaffinity="21" rgba="0.055 0.055 0.063 1" mesh="left_hand_ring_link1"/>
+        <geom pos="0 0 0.0558" type="mesh" contype="4" conaffinity="21" rgba="0.941 0.941 0.941 1" mesh="left_hand_ringback_link1"/>
+        <body name="left_hand_ring_link2" pos="0 0 0.0558">
+          <inertial pos="0.00119862 -0.000248273 0.0213864" quat="0.998349 -0.0296296 0.0471696 0.0139878" mass="0.0158296" diaginertia="2.89233e-06 2.84173e-06 8.46869e-07"/>
+          <joint name="left_hand_ring_joint2" pos="0 0 0" axis="0 1 0" range="0 1.919" actuatorfrcrange="-0.4 0.4"/>
+          <geom type="mesh" contype="8" conaffinity="27" rgba="0.055 0.055 0.063 1" mesh="left_hand_ring_link2"/>
+          <geom pos="0 0 0.0422483" type="mesh" contype="8" conaffinity="27" rgba="0.941 0.941 0.941 1" mesh="left_hand_ringback_link2"/>
+          <geom pos="0 0 0.0422483" type="mesh" contype="8" conaffinity="27" rgba="0.055 0.055 0.063 1" mesh="left_hand_ring_tip"/>
+        </body>
+      </body>
+      <body name="left_hand_pinky_link1" pos="0.0065 0.036 0.1022">
+        <inertial pos="0.000530414 3.58048e-05 0.0332785" quat="0.71851 0.0150805 0.0297672 0.694715" mass="0.062983" diaginertia="1.73871e-05 1.6866e-05 3.18991e-06"/>
+        <joint name="left_hand_pinky_joint1" pos="0 0 0" axis="0 1 0" range="0 1.919" actuatorfrcrange="-1.1 1.1"/>
+        <geom type="mesh" contype="4" conaffinity="21" rgba="0.055 0.055 0.063 1" mesh="left_hand_pinky_link1"/>
+        <geom pos="0 0 0.0558" type="mesh" contype="4" conaffinity="21" rgba="0.941 0.941 0.941 1" mesh="left_hand_pinkyback_link1"/>
+        <body name="left_hand_pinky_link2" pos="0 0 0.0558">
+          <inertial pos="0.00119862 -0.000248273 0.0213864" quat="0.998349 -0.0296296 0.0471696 0.0139878" mass="0.0158296" diaginertia="2.89233e-06 2.84173e-06 8.46869e-07"/>
+          <joint name="left_hand_pinky_joint2" pos="0 0 0" axis="0 1 0" range="0 1.919" actuatorfrcrange="-0.4 0.4"/>
+          <geom type="mesh" contype="8" conaffinity="27" rgba="0.055 0.055 0.063 1" mesh="left_hand_pinky_link2"/>
+          <geom pos="0 0 0.042248" type="mesh" contype="8" conaffinity="27" rgba="0.941 0.941 0.941 1" mesh="left_hand_pinkyback_link2"/>
+          <geom pos="0 0 0.0422483" type="mesh" contype="8" conaffinity="27" rgba="0.055 0.055 0.063 1" mesh="left_hand_pinky_tip"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

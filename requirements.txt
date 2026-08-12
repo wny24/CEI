@@ -1,0 +1,12 @@
+torch>=2.1
+numpy>=1.24
+trimesh>=4.0
+pytorch-kinematics>=0.7
+scipy>=1.10
+pyyaml>=6.0
+tqdm>=4.65
+opencv-python-headless>=4.8
+# Stage-2 policy: LeRobot ACT (state-only on CEI NPZ; no point cloud required)
+lerobot[dataset]>=0.6.0
+# optional: for real RGB-D -> point cloud conversion (alignment synthesis only)
+# open3d>=0.17

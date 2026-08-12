@@ -1,0 +1,16 @@
+# ACT training defaults (LeRobot ACTPolicy, state-only on CEI NPZ)
+# Paper defaults adapted for proprioception-only CEI transfer demos.
+chunk_size: 100
+n_action_steps: 100
+epochs: 2000
+batch_size: 8
+lr: 1.0e-5
+weight_decay: 1.0e-4
+warmup_steps: 1000
+kl_weight: 10.0
+dim_model: 512
+n_heads: 8
+dim_feedforward: 3200
+n_encoder_layers: 4
+n_decoder_layers: 1
+# No point cloud / RGB required — uses qpos as observation.state (+ env_state mirror).

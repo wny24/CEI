@@ -1,0 +1,26 @@
+# CEI xHand (right) -> G2 gripper transfer defaults
+source: xhand_right
+target: g2
+side: right
+device: cpu
+
+# Alignment (paper: max_steps=300, early_stop=10, lambda=0.5, w1=w2=1)
+alignment:
+  lam: 0.5
+  w1: 1.0
+  w2: 1.0
+  max_steps: 300
+  early_stop_patience: 10
+  lr: 0.05
+
+# Observation synthesis
+synthesis:
+  mask_tau: 0.005
+  n_points: 1024
+  workspace_min: [-0.8, -0.8, -0.2]
+  workspace_max: [0.8, 0.8, 1.2]
+
+# Data notes:
+# motherboard-placement NPZ currently has RGB + proprioception only.
+# Set use_fallback_scene=true to synthesize a table plane for pipeline validation.
+use_fallback_scene: true
